@@ -1,0 +1,18 @@
+[Unit]
+Description=DS4 Bluetooth controller bridge (emulated DualShock 4 for iOS)
+After=bluetooth.target dbus.service
+Requires=bluetooth.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ds4bridge
+ExecStart=/usr/bin/python3 -m ds4bridge.daemon
+RuntimeDirectory=ds4bridge
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
